@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M4&gt;MALIK — WhatsApp Automation, Websites &amp; Custom Software in Pakistan</title>
 <meta name="description" content="M4>MALIK builds WhatsApp Business Automation, business websites and custom software (ERP, POS, stock systems) for businesses in Pakistan. WhatsApp auto-reply and order systems from Rs 15,000.">
-<meta name="theme-color" content="#070b1a">
+<meta name="theme-color" content="#050505">
 <meta property="og:title" content="M4>MALIK — WhatsApp Automation, Websites & Custom Software">
 <meta property="og:description" content="Programming services that save time: WhatsApp automation, business websites, ERP/POS software.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='900' fill='%2322d3ee' text-anchor='middle'%3EM4%3E%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='900' fill='%23d4af37' text-anchor='middle'%3EM4%3E%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#070b1a;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--text:#f5f7ff;--muted:#c3cbE6;--cyan:#22d3ee;--violet:#a855f7;--pink:#ec4899;--green:#25d366;--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
@@ -33,7 +33,7 @@ h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.02;margin:20px 0 16px;letter
 .phone{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:30px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px) rotate(.4deg)}}
 .phone h3{margin:4px 0 14px}.chat{display:grid;gap:10px}.msg{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.5;font-size:.95rem}.msg.in{background:rgba(255,255,255,.1);border-bottom-left-radius:4px}.msg.out{justify-self:end;background:#14532d;border-bottom-right-radius:4px}.msg small{display:block;color:#bbf7d0;margin-top:5px}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:rgba(255,255,255,.04)}.track{display:flex;gap:44px;width:max-content;animation:scroll 24s linear infinite;font-weight:900;letter-spacing:.08em;color:#dbeafe;white-space:nowrap}@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:rgba(255,255,255,.04)}.track{display:flex;gap:44px;width:max-content;animation:scroll var(--marquee-dur,24s) linear infinite;font-weight:900;letter-spacing:.08em;color:#dbeafe;white-space:nowrap}@keyframes scroll{to{transform:translateX(-50%)}}
 .sec{padding:72px 0 10px}.kicker{color:var(--cyan);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}h2{font-size:clamp(1.9rem,4vw,3rem);margin:10px 0 12px;letter-spacing:-.02em}.sub{color:var(--muted);line-height:1.75;max-width:70ch}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.3s;position:relative;overflow:hidden}
@@ -51,12 +51,226 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 @media(max-width:860px){.hero,.contact{grid-template-columns:1fr}.grid,.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:66px;left:4%;right:4%;flex-direction:column;background:#0b1229;border:1px solid var(--line);border-radius:18px;padding:18px}.navlinks.open{display:flex}.burger{display:block}.nav .btn{display:none}.hero{padding-top:48px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.cta .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== M4 3D ENGINE (built-in, no library) ===== */
+.aurora{z-index:-3}
+#bg3d{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.hero{perspective:1400px}
+h1{text-shadow:0 2px 0 rgba(34,211,238,.25),0 14px 34px rgba(0,0,0,.55)}
+.badge{box-shadow:0 10px 30px rgba(34,211,238,.18);animation:badgeFloat 4s ease-in-out infinite}
+@keyframes badgeFloat{50%{transform:translateY(-4px) rotate(-1deg)}}
+.btn{transform-style:preserve-3d;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 42px rgba(37,211,102,.28)}
+.scene3d{position:relative;perspective:1300px;padding-top:86px}
+.cube-wrap{--cube:148px;--half:74px;position:absolute;top:-6px;right:6px;width:var(--cube);height:var(--cube);perspective:900px;z-index:5;filter:drop-shadow(0 24px 34px rgba(34,211,238,.35))}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubespin 13s linear infinite}
+.face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-weight:950;letter-spacing:.07em;font-size:.92rem;color:#fff;border:1px solid rgba(103,232,249,.8);border-radius:20px;background:linear-gradient(135deg,rgba(34,211,238,.30),rgba(168,85,247,.30) 55%,rgba(236,72,153,.28));backdrop-filter:blur(5px);text-shadow:0 2px 12px #000;backface-visibility:visible}
+.face.front{transform:translateZ(var(--half))}
+.face.back{transform:rotateY(180deg) translateZ(var(--half))}
+.face.right{transform:rotateY(90deg) translateZ(var(--half))}
+.face.left{transform:rotateY(-90deg) translateZ(var(--half))}
+.face.top{transform:rotateX(90deg) translateZ(var(--half))}
+.face.bottom{transform:rotateX(-90deg) translateZ(var(--half))}
+@keyframes cubespin{from{transform:rotateX(-20deg) rotateY(0deg)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.ring3d{position:absolute;left:50%;top:52%;width:430px;height:430px;margin:-215px 0 0 -215px;border:2px solid rgba(34,211,238,.35);border-top-color:rgba(236,72,153,.85);border-radius:50%;transform:rotateX(74deg) rotateZ(0deg);animation:ringspin 9s linear infinite;pointer-events:none}
+.ring3d.r2{width:520px;height:520px;margin:-260px 0 0 -260px;border-color:rgba(168,85,247,.28);border-bottom-color:rgba(34,211,238,.8);animation-duration:15s;animation-direction:reverse}
+@keyframes ringspin{to{transform:rotateX(74deg) rotateZ(360deg)}}
+.chip3d{position:absolute;z-index:6;padding:9px 13px;border-radius:999px;font-size:.82rem;font-weight:900;color:#ecfeff;background:linear-gradient(135deg,rgba(34,211,238,.32),rgba(168,85,247,.32));border:1px solid rgba(103,232,249,.65);box-shadow:0 16px 34px rgba(0,0,0,.45);backdrop-filter:blur(8px);animation:chipFloat 4.6s ease-in-out infinite;white-space:nowrap}
+.chip3d.c1{left:-8px;top:92px}.chip3d.c2{right:2px;top:238px;animation-delay:-1.4s}.chip3d.c3{left:8px;bottom:54px;animation-delay:-2.6s}.chip3d.c4{right:18px;bottom:-12px;animation-delay:-.7s}
+@keyframes chipFloat{50%{transform:translateY(-14px) rotate(-2deg) scale(1.05)}}
+.phone{position:relative;z-index:2;transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out;animation:none;background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 55%,rgba(34,211,238,.10))}
+.phone:before{content:"";position:absolute;inset:0;border-radius:30px;background:radial-gradient(420px circle at var(--mx,70%) var(--my,10%),rgba(255,255,255,.28),transparent 45%);pointer-events:none}
+.phone h3,.phone .chat{transform:translateZ(46px)}
+.msg{box-shadow:0 14px 28px rgba(0,0,0,.32)}
+.sec{perspective:1100px}
+.card,.step{transform-style:preserve-3d;will-change:transform}
+.card{transition:transform .18s ease-out,border-color .3s}
+.card:after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(103,232,249,.24),transparent 48%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover:after{opacity:1}
+.card>*{transform:translateZ(28px)}
+.card .icon{transform:translateZ(58px) rotate(-4deg);box-shadow:0 18px 34px rgba(168,85,247,.45)}
+.step{transition:transform .18s ease-out}
+.reveal{transform:translateY(34px) rotateX(9deg);transform-origin:50% 100%}
+.reveal.show{transform:none}
+.marquee{transform:rotate(-1.1deg) scale(1.02);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+@media(max-width:860px){.scene3d{padding-top:104px;margin-top:8px}.cube-wrap{--cube:112px;--half:56px;right:14px;top:0}.face{font-size:.74rem;border-radius:16px}.ring3d{width:330px;height:330px;margin:-165px 0 0 -165px}.ring3d.r2{display:none}.chip3d{font-size:.74rem;padding:7px 10px}.chip3d.c1{left:0;top:104px}.chip3d.c2{top:228px}.chip3d.c3{bottom:44px}}
+@media(prefers-reduced-motion:reduce){.cube,.ring3d,.chip3d,.badge{animation:none!important}}
+
+
+/* ===== BLACK + GOLD PREMIUM THEME (Boss choice 2026-12-17) ===== */
+:root{--bg:#050505;--panel:rgba(212,175,55,.055);--line:rgba(212,175,55,.28);--text:#fffaf0;--muted:#cfc4a8;--cyan:#d4af37;--violet:#b8860b;--pink:#f5d67b;--green:#d4af37;--radius:22px}
+body{background:#050505}
+.aurora{background:radial-gradient(60rem 40rem at 12% 0%,rgba(212,175,55,.20),transparent 60%),radial-gradient(55rem 38rem at 92% 12%,rgba(184,134,11,.16),transparent 60%),radial-gradient(50rem 40rem at 50% 108%,rgba(212,175,55,.13),transparent 60%),#050505;animation:none}
+header{background:rgba(5,5,5,.86)}
+.logo{letter-spacing:.14em}
+.logo b,.grad{background:linear-gradient(100deg,#8a6508,#d4af37 35%,#fff2b8 52%,#d4af37 68%,#8a6508);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700}
+h1{text-shadow:0 2px 0 rgba(212,175,55,.22),0 18px 40px rgba(0,0,0,.7)}
+.badge{border-color:rgba(212,175,55,.65);color:#f5d67b;background:rgba(212,175,55,.09);box-shadow:0 10px 30px rgba(212,175,55,.16)}
+.typing{color:#f7e7b4}.caret{background:#d4af37}
+.btn-wa{background:linear-gradient(135deg,#f5d67b,#d4af37 55%,#a97c10);color:#171106;border-color:rgba(255,242,184,.7)}
+.btn:hover{box-shadow:0 20px 44px rgba(212,175,55,.32)}
+.btn-ghost{background:rgba(212,175,55,.06)}
+.trust span{background:rgba(212,175,55,.05)}
+.phone{background:linear-gradient(150deg,rgba(245,214,123,.16),rgba(255,255,255,.04) 55%,rgba(212,175,55,.10));border-color:rgba(212,175,55,.4)}
+.msg.in{background:rgba(255,250,240,.09)}
+.msg.out{background:linear-gradient(135deg,#3a2c07,#241a03);border:1px solid rgba(212,175,55,.45)}
+.msg small{color:#f5d67b}
+.cube-wrap{filter:drop-shadow(0 26px 38px rgba(212,175,55,.38))}
+.face{border-color:rgba(245,214,123,.85);background:linear-gradient(135deg,rgba(212,175,55,.34),rgba(20,15,3,.72) 55%,rgba(184,134,11,.34));color:#fff6d8}
+.ring3d{border-color:rgba(212,175,55,.32);border-top-color:rgba(245,214,123,.95)}
+.ring3d.r2{border-color:rgba(184,134,11,.26);border-bottom-color:rgba(212,175,55,.85)}
+.chip3d{color:#fff6d8;background:linear-gradient(135deg,rgba(212,175,55,.34),rgba(20,15,3,.78));border-color:rgba(245,214,123,.7)}
+.marquee{background:linear-gradient(90deg,rgba(212,175,55,.14),rgba(212,175,55,.04),rgba(212,175,55,.14));color:#f7e7b4}
+.kicker{color:#d4af37}
+.card{background:linear-gradient(160deg,rgba(212,175,55,.08),rgba(255,255,255,.025));border-color:rgba(212,175,55,.30)}
+.card:before{background:linear-gradient(90deg,#8a6508,#f5d67b,#8a6508)}
+.card:hover{border-color:rgba(245,214,123,.75)}
+.card:after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(245,214,123,.24),transparent 48%)}
+.icon{background:linear-gradient(135deg,#f5d67b,#b8860b);box-shadow:0 18px 36px rgba(212,175,55,.42);color:#171106}
+.tags span{color:#f7e7b4;border-color:rgba(212,175,55,.5)}
+.step{background:rgba(212,175,55,.05)}
+.step b{color:#d4af37;font-family:Georgia,serif}
+details{background:rgba(212,175,55,.05)}
+.form input,.form select,.form textarea{background:rgba(212,175,55,.06);border-color:rgba(212,175,55,.32)}
+footer{border-top-color:rgba(212,175,55,.35)}
+@media(max-width:860px){.navlinks{background:#0d0a03}}
+
+
+/* ===== THEME ADMIN + MORE 3D ANIMATION (2026-12-17) ===== */
+:root,html[data-theme="gold"]{--a1:#d4af37;--a2:#f5d67b;--a3:#8a6508;--argb:212,175,55;--on-accent:#171106}
+html[data-theme="emerald"]{--a1:#10b981;--a2:#6ee7b7;--a3:#065f46;--argb:16,185,129;--on-accent:#04150d}
+html[data-theme="blue"]{--a1:#3b82f6;--a2:#93c5fd;--a3:#1e40af;--argb:59,130,246;--on-accent:#ffffff}
+html[data-theme="violet"]{--a1:#a855f7;--a2:#d8b4fe;--a3:#6b21a8;--argb:168,85,247;--on-accent:#ffffff}
+html[data-theme="red"]{--a1:#ef4444;--a2:#fca5a5;--a3:#991b1b;--argb:239,68,68;--on-accent:#ffffff}
+html[data-theme="cyan"]{--a1:#22d3ee;--a2:#a5f3fc;--a3:#155e75;--argb:34,211,238;--on-accent:#06202a}
+html[data-theme="pink"]{--a1:#ec4899;--a2:#f9a8d4;--a3:#9d174d;--argb:236,72,153;--on-accent:#ffffff}
+html[data-theme="silver"]{--a1:#c0c6d4;--a2:#ffffff;--a3:#6b7280;--argb:192,198,212;--on-accent:#111827}
+.aurora{background:radial-gradient(60rem 40rem at 12% 0%,rgba(var(--argb),.20),transparent 60%),radial-gradient(55rem 38rem at 92% 12%,rgba(var(--argb),.14),transparent 60%),radial-gradient(50rem 40rem at 50% 108%,rgba(var(--argb),.12),transparent 60%),#050505}
+.logo b,.grad{background:linear-gradient(100deg,var(--a3),var(--a1) 35%,var(--a2) 52%,var(--a1) 68%,var(--a3));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 3.2s linear infinite}
+@keyframes shineMove{to{background-position:220% center}}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo-box{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:.95rem;color:var(--on-accent);background:linear-gradient(135deg,var(--a2),var(--a1) 60%,var(--a3));box-shadow:0 12px 26px rgba(var(--argb),.45);animation:logoFlip 5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes logoFlip{0%,72%,100%{transform:rotateY(0)}82%{transform:rotateY(180deg)}92%{transform:rotateY(360deg)}}
+.badge{border-color:rgba(var(--argb),.65);color:var(--a2);background:rgba(var(--argb),.09)}
+.typing{color:var(--a2)}.caret{background:var(--a1)}
+.btn-wa{background:linear-gradient(135deg,var(--a2),var(--a1) 55%,var(--a3));color:var(--on-accent);border-color:rgba(var(--argb),.7)}
+.btn:hover{box-shadow:0 20px 44px rgba(var(--argb),.35)}
+.phone{border-color:rgba(var(--argb),.42)}
+.msg.out{border-color:rgba(var(--argb),.5)}.msg small{color:var(--a2)}
+.cube{animation-duration:var(--cube-dur,13s)}
+.cube-wrap{filter:drop-shadow(0 26px 38px rgba(var(--argb),.42))}
+.face{border-color:rgba(var(--argb),.85);background:linear-gradient(135deg,rgba(var(--argb),.36),rgba(10,8,2,.72) 55%,rgba(var(--argb),.30))}
+.ring3d{border-color:rgba(var(--argb),.32);border-top-color:var(--a2)}
+.ring3d.r2{border-color:rgba(var(--argb),.24);border-bottom-color:var(--a1)}
+.chip3d{background:linear-gradient(135deg,rgba(var(--argb),.36),rgba(10,8,2,.8));border-color:rgba(var(--argb),.75)}
+.marquee{background:linear-gradient(90deg,rgba(var(--argb),.16),rgba(var(--argb),.04),rgba(var(--argb),.16));color:var(--a2)}
+.kicker,.step b{color:var(--a1)}
+.card{border-color:rgba(var(--argb),.32)}
+.card:before{background:linear-gradient(90deg,var(--a3),var(--a2),var(--a3))}
+.card:hover{border-color:rgba(var(--argb),.8)}
+.card:after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(var(--argb),.26),transparent 48%)}
+.icon{background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 18px 36px rgba(var(--argb),.45);animation:iconFloat 3.6s ease-in-out infinite}
+@keyframes iconFloat{50%{transform:translateZ(58px) translateY(-7px) rotate(5deg)}}
+.tags span{color:var(--a2);border-color:rgba(var(--argb),.55)}
+#progressBar{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,var(--a3),var(--a2),var(--a1));box-shadow:0 2px 14px rgba(var(--argb),.8)}
+#cursorGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(var(--argb),.16),transparent 65%);transform:translate(-50%,-50%);left:-400px;top:-400px}
+.tech-strip{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:26px 4% 4px}
+.tech{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;font-weight:900;font-size:.9rem;color:#fffaf0;background:rgba(var(--argb),.08);border:1px solid rgba(var(--argb),.45);animation:chipFloat 4.8s ease-in-out infinite;transition:.25s}
+.tech:hover{transform:translateY(-5px) scale(1.06);background:rgba(var(--argb),.22)}
+.tech:nth-child(2n){animation-delay:-1.6s}.tech:nth-child(3n){animation-delay:-3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{text-align:center;padding:20px 10px;border-radius:18px;background:rgba(var(--argb),.06);border:1px solid rgba(var(--argb),.35)}
+.stat b{display:block;font-size:2rem;font-family:Georgia,serif;color:var(--a2)}
+.stat span{color:var(--muted);font-size:.86rem;font-weight:700}
+.mini-cube-wrap{--mc:62px;--mh:31px;width:var(--mc);height:var(--mc);perspective:600px;margin:6px 0 24px}
+.mini-cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:miniSpin 8s linear infinite}
+.mface{position:absolute;inset:0;display:grid;place-items:center;font-size:1.35rem;font-weight:950;color:#fff;border:1px solid rgba(var(--argb),.8);border-radius:14px;background:linear-gradient(135deg,rgba(var(--argb),.42),rgba(10,8,2,.78));text-shadow:0 2px 8px #000}
+.mface small{font-size:.58rem;letter-spacing:.06em}
+.mf-front{transform:translateZ(var(--mh))}.mf-back{transform:rotateY(180deg) translateZ(var(--mh))}
+.mf-right{transform:rotateY(90deg) translateZ(var(--mh))}.mf-left{transform:rotateY(-90deg) translateZ(var(--mh))}
+.mf-top{transform:rotateX(90deg) translateZ(var(--mh))}.mf-bottom{transform:rotateX(-90deg) translateZ(var(--mh))}
+@keyframes miniSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.grid .card:nth-child(2) .mini-cube{animation-delay:-2.6s}.grid .card:nth-child(3) .mini-cube{animation-delay:-5.2s}
+#adminBtn{position:fixed;left:16px;bottom:16px;z-index:90;padding:12px 17px;border-radius:999px;border:1px solid rgba(var(--argb),.8);background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent);font-weight:950;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.55);animation:chipFloat 5s ease-in-out infinite}
+#adminPanel{position:fixed;left:16px;bottom:74px;z-index:91;width:min(330px,92vw);padding:20px;border-radius:22px;background:rgba(8,7,4,.94);border:1px solid rgba(var(--argb),.65);box-shadow:0 30px 70px rgba(0,0,0,.7);backdrop-filter:blur(14px)}
+#adminPanel[hidden]{display:none}
+#adminPanel h3{margin:0 0 4px;font-family:Georgia,serif}
+#adminPanel p{color:var(--muted);font-size:.86rem;line-height:1.55;margin:0 0 14px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.swatch{border:2px solid transparent;border-radius:14px;padding:8px 2px;background:rgba(255,255,255,.05);color:#fff;font-size:.68rem;font-weight:850;cursor:pointer}
+.swatch i{display:block;width:30px;height:30px;margin:0 auto 5px;border-radius:50%;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.swatch.active{border-color:var(--a2);transform:scale(1.05)}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid rgba(var(--argb),.25);font-weight:800;font-size:.92rem}
+.admin-row input[type=range]{accent-color:var(--a1);width:130px}
+.admin-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--a1)}
+#themeReset{width:100%;margin-top:12px;padding:11px;border-radius:999px;border:1px solid rgba(var(--argb),.7);background:transparent;color:var(--a2);font-weight:900;cursor:pointer}
+#waFloat{position:fixed;right:16px;bottom:16px;z-index:90;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;font-size:1.7rem;text-decoration:none;background:linear-gradient(135deg,var(--a2),var(--a1));box-shadow:0 18px 40px rgba(var(--argb),.5);animation:waPulse 2.2s ease-out infinite}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(var(--argb),.55)}100%{box-shadow:0 0 0 22px rgba(var(--argb),0)}}
+body.no-anim *,body.no-anim *:before,body.no-anim *:after{animation-play-state:paused!important}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}#cursorGlow{display:none}}
+@media(prefers-reduced-motion:reduce){.mini-cube,.tech,.logo-box,#adminBtn,#waFloat{animation:none!important}}
+
+
+/* ===== CARDS SAB 3D — deep depth layer ===== */
+.grid,.grid2,.steps,.stats,.contact{perspective:1300px}
+.card,.step,.stat,details,.form,.tech{transform-style:preserve-3d}
+.card{background:linear-gradient(155deg,rgba(var(--argb),.16),rgba(255,255,255,.035) 42%,rgba(0,0,0,.55));box-shadow:0 28px 56px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -18px 34px rgba(0,0,0,.45)}
+.card:hover{box-shadow:0 42px 80px rgba(0,0,0,.72),0 18px 44px rgba(var(--argb),.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.card h3{transform:translateZ(48px);text-shadow:0 10px 24px rgba(0,0,0,.6)}
+.card p,.card ul,.card .tags{transform:translateZ(34px)}
+.card .price{transform:translateZ(56px)}
+.card .btn{transform:translateZ(64px)}
+.card .mini-cube-wrap{transform:translateZ(70px)}
+.card .icon{transform:translateZ(70px)}
+.step{background:linear-gradient(155deg,rgba(var(--argb),.14),rgba(0,0,0,.5));box-shadow:0 24px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .18s ease-out}
+.step>*{transform:translateZ(36px)}
+.step b{display:inline-block;transform:translateZ(60px);text-shadow:0 12px 26px rgba(var(--argb),.5)}
+.stat{background:linear-gradient(155deg,rgba(var(--argb),.16),rgba(0,0,0,.52));box-shadow:0 22px 44px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .18s ease-out}
+.stat b{transform:translateZ(46px);text-shadow:0 12px 28px rgba(var(--argb),.55)}
+.stat span{display:inline-block;transform:translateZ(30px)}
+details{background:linear-gradient(155deg,rgba(var(--argb),.12),rgba(0,0,0,.5));box-shadow:0 20px 42px rgba(0,0,0,.55);transition:transform .25s}
+details:hover{transform:perspective(900px) rotateX(2.5deg) translateY(-3px)}
+.form{background:linear-gradient(155deg,rgba(var(--argb),.12),rgba(0,0,0,.52));border:1px solid rgba(var(--argb),.42);border-radius:24px;padding:24px;box-shadow:0 30px 62px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.2)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid rgba(var(--argb),.8);box-shadow:0 14px 30px rgba(var(--argb),.28)}
+.tech{box-shadow:0 16px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)}
+.phone{box-shadow:0 44px 90px rgba(0,0,0,.72),0 20px 50px rgba(var(--argb),.24),inset 0 1px 0 rgba(255,255,255,.28)}
+.trust span{box-shadow:0 12px 26px rgba(0,0,0,.45);animation:chipFloat 5.4s ease-in-out infinite}
+.trust span:nth-child(2){animation-delay:-1.8s}.trust span:nth-child(3){animation-delay:-3.4s}
+
+
+/* ===== ADMIN PANEL v2 (2026-12-17) ===== */
+.aurora{opacity:var(--glow,1)}
+#adminPanel{width:min(400px,94vw);max-height:80vh;overflow-y:auto;padding:18px;scrollbar-width:thin}
+#adminPanel .adm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#adminPanel .adm-close{background:rgba(var(--argb),.15);border:1px solid rgba(var(--argb),.6);color:var(--a2);border-radius:10px;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.adm-note{color:var(--muted);font-size:.8rem;line-height:1.5;margin:6px 0 12px}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.adm-tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid rgba(var(--argb),.45);background:transparent;color:var(--muted);font-weight:850;font-size:.8rem;cursor:pointer}
+.adm-tab.active{background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent)}
+.adm-sec[hidden]{display:none}
+.adm-field{display:block;margin:12px 0;font-weight:800;font-size:.88rem}
+.adm-field span{display:block;margin-bottom:6px;color:var(--a2)}
+.adm-field input[type=text],.adm-field input[type=email],.adm-field input[type=tel],.adm-field textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(var(--argb),.45);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:600}
+.adm-field textarea{resize:vertical;min-height:64px}
+.adm-field input[type=color]{width:64px;height:40px;border:1px solid rgba(var(--argb),.6);border-radius:10px;background:transparent;cursor:pointer;padding:2px}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(var(--argb),.25);font-weight:800;font-size:.92rem}
+.adm-row input[type=range]{accent-color:var(--a1);width:140px}
+.adm-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--a1)}
+.adm-val{color:var(--a2);font-size:.82rem;min-width:44px;text-align:right}
+.adm-btn{width:100%;margin-top:10px;padding:12px;border-radius:999px;border:1px solid rgba(var(--argb),.7);background:transparent;color:var(--a2);font-weight:900;cursor:pointer}
+.adm-btn.primary{background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent)}
+.adm-svc{border:1px solid rgba(var(--argb),.4);border-radius:16px;padding:12px;margin:12px 0;background:rgba(255,255,255,.03)}
+.adm-svc h4{margin:0 0 4px;color:var(--a2);font-size:.92rem}
+@media(max-width:520px){#adminPanel{left:3vw;bottom:76px;max-height:74vh}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="progressBar" aria-hidden="true"></div><div id="cursorGlow" aria-hidden="true"></div>
 <header><div class="wrap nav">
-<a class="logo" href="#top">M4<b>&gt;MALIK</b></a>
+<a class="logo" href="#top"><span class="logo-box">M4</span><b>&gt;MALIK</b></a>
 <button class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false">☰</button>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
 <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
@@ -67,16 +281,28 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 <main id="top" class="wrap">
 <section class="hero">
 <div>
-<span class="badge">● Programming services — Pakistan</span>
-<h1>M4&gt;MALIK — <span class="grad">WhatsApp Automation, Websites &amp; Custom Software</span></h1>
+<span class="badge" id="heroBadge">● Programming services — Pakistan</span>
+<h1><span id="heroBrand">M4&gt;MALIK</span> — <span class="grad" id="heroGrad">WhatsApp Automation, Websites &amp; Custom Software</span></h1>
 <div class="typing"><span id="typed">WhatsApp Business Automation</span><span class="caret" aria-hidden="true"></span></div>
-<p class="lead">Main businesses ke liye aise systems banata hun jo waqt bachayein: WhatsApp par auto-reply aur order system, tez business website, aur ERP / POS / stock software — jo aap ke kaam ke hisab se bana ho, ready-made template nahi.</p>
+<p class="lead" id="heroLead">Main businesses ke liye aise systems banata hun jo waqt bachayein: WhatsApp par auto-reply aur order system, tez business website, aur ERP / POS / stock software — jo aap ke kaam ke hisab se bana ho, ready-made template nahi.</p>
 <div class="cta">
 <a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20apne%20business%20ke%20liye%20programming%20service%20chahiye" target="_blank" rel="noopener">Project shuru karein</a>
 <a class="btn btn-ghost" href="#work">Mera kaam dekhein ↓</a>
 </div>
 <div class="trust"><span>50% advance — JazzCash / Easypaisa</span><span>Kaam pehle samjhaya jata hai</span><span>Direct WhatsApp support</span></div>
+<div class="stats">
+<div class="stat"><b><span data-count="4">0</span></b><span>Asal Projects</span></div>
+<div class="stat"><b><span data-count="3">0</span></b><span>Programming Services</span></div>
+<div class="stat"><b><span data-count="24">0</span>/7</b><span>Auto Reply</span></div>
+<div class="stat"><b><span data-count="50">0</span>%</b><span>Advance, Baaki Delivery Par</span></div>
 </div>
+</div>
+<div class="scene3d" id="scene3d">
+<div class="ring3d" aria-hidden="true"></div><div class="ring3d r2" aria-hidden="true"></div>
+<div class="cube-wrap" aria-hidden="true"><div class="cube">
+<div class="face front">WHATSAPP</div><div class="face back">WEBSITES</div><div class="face right">ERP</div><div class="face left">POS</div><div class="face top">n8n</div><div class="face bottom">M4&gt;MALIK</div>
+</div></div>
+<span class="chip3d c1">⚡ Auto Reply 24/7</span><span class="chip3d c2">🛒 Order System</span><span class="chip3d c3">📦 Stock Alert</span><span class="chip3d c4">🚀 Fast Website</span>
 <div class="phone" aria-label="WhatsApp automation demo">
 <h3>💬 WhatsApp Automation — live misaal</h3>
 <div class="chat">
@@ -86,6 +312,7 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 <div class="msg out">Bilkul! Apna naam aur sheher bhej dein, order note ho jayega.<small>✓ Order system — khud record</small></div>
 </div>
 </div>
+</div>
 </section>
 </main>
 
@@ -93,25 +320,28 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 <span>WHATSAPP AUTOMATION ✦ BUSINESS WEBSITES ✦ ERP SOFTWARE ✦ POS SYSTEMS ✦ STOCK MANAGEMENT ✦ WEB APPS ✦</span>
 <span>WHATSAPP AUTOMATION ✦ BUSINESS WEBSITES ✦ ERP SOFTWARE ✦ POS SYSTEMS ✦ STOCK MANAGEMENT ✦ WEB APPS ✦</span>
 </div></div>
+<div class="tech-strip" aria-label="Tools and technologies">
+<span class="tech">💬 WhatsApp API</span><span class="tech">⚙️ n8n</span><span class="tech">⬢ Node.js</span><span class="tech">⚛️ React</span><span class="tech">🗄️ Supabase</span><span class="tech">▲ Vercel</span><span class="tech">🐙 GitHub</span><span class="tech">💳 JazzCash / Easypaisa</span>
+</div>
 
 <main class="wrap">
 <section class="sec reveal" id="services">
 <div class="kicker">Services</div><h2>Teen services, ek maqsad — <span class="grad">aap ka waqt bache</span></h2>
 <p class="sub">Har service ka button seedha WhatsApp par usi service ka message kholta hai. Koi form bharne ki majboori nahi.</p>
-<div class="grid">
-<article class="card"><div class="icon">💬</div><h3>WhatsApp Business Automation</h3>
+<div class="grid" id="servicesGrid">
+<article class="card" data-service="0"><div class="mini-cube-wrap" aria-hidden="true"><div class="mini-cube"><div class="mface mf-front">💬</div><div class="mface mf-back"><small>24/7</small></div><div class="mface mf-right">🛒</div><div class="mface mf-left"><small>API</small></div><div class="mface mf-top">⚙️</div><div class="mface mf-bottom">✓</div></div></div><h3>WhatsApp Business Automation</h3>
 <p>Customer ko foran jawab, price list, order note — aap so rahe hon tab bhi.</p>
 <ul><li>Auto-reply aur welcome message</li><li>Order / booking system</li><li>n8n + WhatsApp Cloud API setup</li></ul>
 <p class="price">Rs 15,000 <small>se shuru · maintenance ~Rs 2,500/month</small></p>
 <a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20WhatsApp%20Business%20Automation%20chahiye" target="_blank" rel="noopener">Automation ke liye message karein</a></article>
 
-<article class="card"><div class="icon">🌐</div><h3>Business Website / Web App</h3>
+<article class="card" data-service="1"><div class="mini-cube-wrap" aria-hidden="true"><div class="mini-cube"><div class="mface mf-front">🌐</div><div class="mface mf-back"><small>SEO</small></div><div class="mface mf-right">🚀</div><div class="mface mf-left"><small>FAST</small></div><div class="mface mf-top">📱</div><div class="mface mf-bottom">✓</div></div></div><h3>Business Website / Web App</h3>
 <p>Tez, mobile-first website jo customer ko seedha aap ke WhatsApp tak laye.</p>
 <ul><li>Services, pricing aur gallery pages</li><li>Har button par sahi WhatsApp message</li><li>SEO title, fast loading, mobile menu</li></ul>
 <p class="price">Rs 20,000 <small>se shuru</small></p>
 <a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20business%20website%20banwani%20hai" target="_blank" rel="noopener">Website ke liye message karein</a></article>
 
-<article class="card"><div class="icon">🧾</div><h3>Custom Software — ERP / POS</h3>
+<article class="card" data-service="2"><div class="mini-cube-wrap" aria-hidden="true"><div class="mini-cube"><div class="mface mf-front">🧾</div><div class="mface mf-back"><small>ERP</small></div><div class="mface mf-right">📦</div><div class="mface mf-left"><small>POS</small></div><div class="mface mf-top">📊</div><div class="mface mf-bottom">✓</div></div></div><h3>Custom Software — ERP / POS</h3>
 <p>Stock, khata aur sale ka hisab ek jagah — register aur Excel ki uljhan khatam.</p>
 <ul><li>Stock in / out aur low-stock alert</li><li>Customer khata aur reports</li><li>Aap ke business ke hisab se screens</li></ul>
 <p class="price">Quote <small>kaam dekh kar diya jata hai</small></p>
@@ -152,9 +382,9 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 <div class="contact">
 <div>
 <p class="sub">Sab se tez raasta WhatsApp hai. Ya ye chhota form bharein — ye aap ke liye tayyar message bana kar WhatsApp khol dega, kuch yahan save nahi hota.</p>
-<p><a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20se%20project%20par%20baat%20karni%20hai" target="_blank" rel="noopener">💬 WhatsApp: 0332-2964709</a></p>
-<p><a class="btn btn-ghost" href="tel:+923322964709">📞 Call: +92 332 2964709</a></p>
-<p><a class="btn btn-ghost" href="mailto:akk728492@gmail.com?subject=Project%20inquiry%20%E2%80%94%20M4%3EMALIK">✉️ akk728492@gmail.com</a></p>
+<p><a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20se%20project%20par%20baat%20karni%20hai" target="_blank" rel="noopener" id="contactWaBtn">💬 WhatsApp: 0332-2964709</a></p>
+<p><a class="btn btn-ghost" id="callBtn" href="tel:+923322964709">📞 Call: +92 332 2964709</a></p>
+<p><a class="btn btn-ghost" id="emailBtn" href="mailto:akk728492@gmail.com?subject=Project%20inquiry%20%E2%80%94%20M4%3EMALIK">✉️ akk728492@gmail.com</a></p>
 </div>
 <form class="form" id="waForm">
 <label>Service chunein
@@ -166,8 +396,71 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 </div></section>
 </main>
 
+
+<button id="adminBtn" aria-haspopup="true" aria-expanded="false" title="Admin Panel (Ctrl+Shift+A)">⚙️ Admin</button>
+<div id="adminPanel" hidden role="dialog" aria-label="Admin panel">
+<div class="adm-head"><h3>⚙️ Admin Panel</h3><button class="adm-close" id="adminClose" aria-label="Band karein">✕</button></div>
+<p class="adm-note">Har tabdeeli foran live apply hoti hai aur is browser mein save ho jati hai. Ye preview panel hai — live site par settings tabhi jayengi jab aap approve karein ge.</p>
+<div class="adm-tabs" role="tablist">
+<button class="adm-tab active" data-tab="theme">🎨 Theme</button>
+<button class="adm-tab" data-tab="content">✏️ Content</button>
+<button class="adm-tab" data-tab="services">🧰 Services</button>
+<button class="adm-tab" data-tab="anim">🎬 Animation</button>
+<button class="adm-tab" data-tab="data">💾 Data</button>
+</div>
+
+<div class="adm-sec" data-sec="theme">
+<div class="swatches" id="swatches">
+<button class="swatch" data-theme-set="gold"><i style="background:linear-gradient(135deg,#f5d67b,#8a6508)"></i>Gold</button>
+<button class="swatch" data-theme-set="emerald"><i style="background:linear-gradient(135deg,#6ee7b7,#065f46)"></i>Emerald</button>
+<button class="swatch" data-theme-set="blue"><i style="background:linear-gradient(135deg,#93c5fd,#1e40af)"></i>Blue</button>
+<button class="swatch" data-theme-set="violet"><i style="background:linear-gradient(135deg,#d8b4fe,#6b21a8)"></i>Violet</button>
+<button class="swatch" data-theme-set="red"><i style="background:linear-gradient(135deg,#fca5a5,#991b1b)"></i>Red</button>
+<button class="swatch" data-theme-set="cyan"><i style="background:linear-gradient(135deg,#a5f3fc,#155e75)"></i>Cyan</button>
+<button class="swatch" data-theme-set="pink"><i style="background:linear-gradient(135deg,#f9a8d4,#9d174d)"></i>Pink</button>
+<button class="swatch" data-theme-set="silver"><i style="background:linear-gradient(135deg,#fff,#6b7280)"></i>Silver</button>
+</div>
+<label class="adm-row">Apna Colour <input type="color" id="customColor" value="#d4af37"></label>
+<label class="adm-row">Font Size <span style="display:flex;align-items:center;gap:8px"><input type="range" id="fontScale" min="85" max="120" value="100"><span class="adm-val" id="fontScaleVal">100%</span></span></label>
+<label class="adm-row">Glow <span style="display:flex;align-items:center;gap:8px"><input type="range" id="glowRange" min="20" max="130" value="100"><span class="adm-val" id="glowVal">100%</span></span></label>
+</div>
+
+<div class="adm-sec" data-sec="content" hidden>
+<label class="adm-field"><span>Brand Name</span><input type="text" id="cfgBrand"></label>
+<label class="adm-field"><span>Badge / Tagline</span><input type="text" id="cfgBadge"></label>
+<label class="adm-field"><span>Hero Heading (gradient hissa)</span><textarea id="cfgHeroGrad"></textarea></label>
+<label class="adm-field"><span>Hero Text / About</span><textarea id="cfgHeroLead"></textarea></label>
+<label class="adm-field"><span>Typing Lines (har line alag)</span><textarea id="cfgRoles"></textarea></label>
+<label class="adm-field"><span>WhatsApp Number (country code ke sath)</span><input type="tel" id="cfgWa"></label>
+<label class="adm-field"><span>Email</span><input type="email" id="cfgEmail"></label>
+</div>
+
+<div class="adm-sec" data-sec="services" hidden>
+<div id="svcEditors"></div>
+<button class="adm-btn primary" id="svcAdd">➕ Nayi Service Add Karein</button>
+</div>
+
+<div class="adm-sec" data-sec="anim" hidden>
+<label class="adm-row">Animation <input type="checkbox" id="animToggle" checked></label>
+<label class="adm-row">3D Particles <input type="checkbox" id="particleToggle" checked></label>
+<label class="adm-row">Particle Count <span style="display:flex;align-items:center;gap:8px"><input type="range" id="particleCount" min="60" max="420" step="10" value="230"><span class="adm-val" id="particleCountVal">230</span></span></label>
+<label class="adm-row">Cube Speed <span style="display:flex;align-items:center;gap:8px"><input type="range" id="cubeSpeed" min="1" max="10" value="5"><span class="adm-val" id="cubeSpeedVal">5</span></span></label>
+<label class="adm-row">Card Tilt <span style="display:flex;align-items:center;gap:8px"><input type="range" id="tiltRange" min="0" max="20" value="10"><span class="adm-val" id="tiltVal">10</span></span></label>
+<label class="adm-row">Marquee Speed <span style="display:flex;align-items:center;gap:8px"><input type="range" id="marqueeRange" min="8" max="48" value="24"><span class="adm-val" id="marqueeVal">24s</span></span></label>
+</div>
+
+<div class="adm-sec" data-sec="data" hidden>
+<p class="adm-note">Settings khud-ba-khud is browser mein save hoti hain. Export se file download hogi, Import se wahi file wapas lag jayegi.</p>
+<button class="adm-btn primary" id="cfgExport">⬇️ Config Export (JSON)</button>
+<label class="adm-btn" style="display:block;text-align:center">⬆️ Config Import (JSON)<input type="file" id="cfgImport" accept="application/json,.json" hidden></label>
+<button class="adm-btn" id="cfgReset">↺ Sab Default Par Wapas</button>
+<p class="adm-note" id="cfgStatus"></p>
+</div>
+</div>
+<a id="waFloat" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20se%20project%20par%20baat%20karni%20hai" target="_blank" rel="noopener" aria-label="WhatsApp par message karein">💬</a>
+
 <footer><div class="wrap">
-<div><strong>M4&gt;MALIK</strong><br>Atta Ur Rehman — Lahore, Pakistan</div>
+<div><strong id="footerBrand">M4&gt;MALIK</strong><br>Atta Ur Rehman — Lahore, Pakistan</div>
 <nav><a href="#services">Services</a><a href="#work">Work</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Upar jayein ↑</a></nav>
 <div style="width:100%">© 2026 M4&gt;MALIK. All rights reserved.</div>
 </div></footer>
@@ -177,12 +470,12 @@ const burger=document.getElementById('burger'),links=document.getElementById('na
 burger.addEventListener('click',()=>{const open=links.classList.toggle('open');burger.setAttribute('aria-expanded',open)});
 links.addEventListener('click',()=>links.classList.remove('open'));
 // Typing roles (respect reduced motion)
-const roles=['WhatsApp Business Automation','Business Websites & Web Apps','ERP / POS / Stock Software','n8n Automation Systems'];
+window.__m4roles=['WhatsApp Business Automation','Business Websites & Web Apps','ERP / POS / Stock Software','n8n Automation Systems'];const roles=window.__m4roles;
 const typed=document.getElementById('typed');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){typed.textContent=roles[0];}
-else{let r=0,c=roles[0].length,del=true;setInterval(()=>{const word=roles[r];c+=del?-1:1;typed.textContent=word.slice(0,c);
+else{let r=0,c=roles[0].length,del=true;setInterval(()=>{const R=window.__m4roles&&window.__m4roles.length?window.__m4roles:roles;if(r>=R.length)r=0;const word=R[r];c+=del?-1:1;typed.textContent=word.slice(0,c);
 if(!del&&c===word.length){del=true;c=word.length+8} // pause via overshoot
-if(del&&c<=0){del=false;r=(r+1)%roles.length;c=0}},70);}
+if(del&&c<=0){del=false;r=(r+1)%R.length;c=0}},70);}
 // Scroll reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -190,7 +483,274 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault();
 const s=document.getElementById('fService').value,n=document.getElementById('fName').value.trim(),d=document.getElementById('fDetail').value.trim();
 let msg='Assalamualaikum, mujhe '+s+' chahiye.';if(n)msg+=' Mera naam '+n+' hai.';if(d)msg+=' Tafseel: '+d;
-window.open('https://wa.me/923322964709?text='+encodeURIComponent(msg),'_blank');});
+window.open('https://wa.me/'+(window.__m4wa||'923322964709')+'?text='+encodeURIComponent(msg),'_blank');});
+
+// ===== Built-in 3D: rotating particle sphere + network (canvas, no library) =====
+(function(){
+const cv=document.getElementById('bg3d'),ctx=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR,pts=[],edges=[],stars=[],mx=0,my=0,tx=0,ty=0,t=0;
+function build(){
+  DPR=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const N=window.__m4particleCount||(W<700?130:230);pts=[];edges=[];stars=[];
+  const GA=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=GA*i;
+    pts.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,c:i%3});}
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+    const a=pts[i],b=pts[j],d=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;
+    if(d<0.055)edges.push([i,j]);}
+  for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+.4,v:Math.random()*.25+.05});
+}
+const cols=['212,175,55','245,214,123','184,134,11'];
+function frame(){
+  t+=0.005;mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+  ctx.clearRect(0,0,W,H);if(window.__m4particles===false||window.__m4anim===false){if(!reduced&&!document.hidden)requestAnimationFrame(frame);return;}
+  // drifting stars
+  ctx.fillStyle='rgba(245,230,190,.8)';
+  for(const st of stars){st.y-=st.v;if(st.y<-3){st.y=H+3;st.x=Math.random()*W}
+    ctx.globalAlpha=.25+st.s*.3;ctx.beginPath();ctx.arc(st.x,st.y,st.s,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  const cx=W<860?W*.5:W*.73,cy=W<860?H*.30:H*.46,R=Math.min(W,H)*(W<860?.30:.36);
+  const ay=t+mx*.9,ax=.42+my*.55,cosY=Math.cos(ay),sinY=Math.sin(ay),cosX=Math.cos(ax),sinX=Math.sin(ax);
+  const pr=pts.map(p=>{
+    let x=p.x*cosY+p.z*sinY,z=-p.x*sinY+p.z*cosY,y=p.y;
+    let y2=y*cosX-z*sinX,z2=y*sinX+z*cosX;
+    const sc=2.6/(2.6+z2);
+    return{x:cx+x*R*sc,y:cy+y2*R*sc,z:z2,sc:sc,c:p.c};});
+  ctx.lineWidth=1;
+  for(const[i,j]of edges){const a=pr[i],b=pr[j],depth=(a.z+b.z)/2;
+    ctx.strokeStyle='rgba('+(window.__m4rgb||'212,175,55')+','+(0.05+Math.max(0,-depth)*.20)+')';
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  for(const p of pr){const r=(1.1+p.sc*1.7)*(p.z<0?1.25:.75);
+    const cc=(window.__m4cols||cols)[p.c];ctx.fillStyle='rgba('+cc+','+(p.z<0?.95:.45)+')';
+    ctx.shadowColor='rgba('+cc+',.9)';ctx.shadowBlur=p.z<0?12:0;
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();}
+  ctx.shadowBlur=0;
+  if(!reduced&&!document.hidden)requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{build();if(reduced)frame();});addEventListener('m4-rebuild',()=>{build();});
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduced)requestAnimationFrame(frame);});
+build();frame();
+})();
+// ===== 3D tilt + shine on cards / phone (mouse & pen) =====
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.card,.step,.phone,.stat').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
+    const max=(window.__m4tilt!=null?window.__m4tilt:10)*(el.classList.contains('phone')?1.3:1);
+    el.style.transform='perspective(950px) rotateY('+((px-.5)*max*2)+'deg) rotateX('+((.5-py)*max*2)+'deg) translateY(-5px) scale(1.02)';
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform='';});
+});
+})();
+
+
+// ===== Admin Panel v2: theme + content + services + animation + data =====
+(function(){
+const THEMES={
+ gold:{cols:['212,175,55','245,214,123','184,134,11'],rgb:'212,175,55'},
+ emerald:{cols:['16,185,129','110,231,183','6,95,70'],rgb:'16,185,129'},
+ blue:{cols:['59,130,246','147,197,253','30,64,175'],rgb:'59,130,246'},
+ violet:{cols:['168,85,247','216,180,254','107,33,168'],rgb:'168,85,247'},
+ red:{cols:['239,68,68','252,165,165','153,27,27'],rgb:'239,68,68'},
+ cyan:{cols:['34,211,238','165,243,252','21,94,117'],rgb:'34,211,238'},
+ pink:{cols:['236,72,153','249,168,212','157,23,77'],rgb:'236,72,153'},
+ silver:{cols:['192,198,212','255,255,255','107,114,128'],rgb:'192,198,212'}};
+const DEFAULTS={
+ theme:'gold',customColor:'#d4af37',fontScale:100,glow:100,
+ brand:'M4>MALIK',badge:'● Programming services — Pakistan',
+ heroGrad:'WhatsApp Automation, Websites & Custom Software',
+ heroLead:'Main businesses ke liye aise systems banata hun jo waqt bachayein: WhatsApp par auto-reply aur order system, tez business website, aur ERP / POS / stock software — jo aap ke kaam ke hisab se bana ho, ready-made template nahi.',
+ roles:['WhatsApp Business Automation','Business Websites & Web Apps','ERP / POS / Stock Software','n8n Automation Systems'],
+ wa:'923322964709',email:'akk728492@gmail.com',
+ services:[
+  {title:'WhatsApp Business Automation',price:'Rs 15,000',priceNote:'se shuru · maintenance ~Rs 2,500/month',desc:'Customer ko foran jawab, price list, order note — aap so rahe hon tab bhi.',show:true,msg:'Assalamualaikum, mujhe WhatsApp Business Automation chahiye'},
+  {title:'Business Website / Web App',price:'Rs 20,000',priceNote:'se shuru',desc:'Tez, mobile-first website jo customer ko seedha aap ke WhatsApp tak laye.',show:true,msg:'Assalamualaikum, mujhe business website banwani hai'},
+  {title:'Custom Software — ERP / POS',price:'Quote',priceNote:'kaam dekh kar diya jata hai',desc:'Stock, khata aur sale ka hisab ek jagah — register aur Excel ki uljhan khatam.',show:true,msg:'Assalamualaikum, mujhe custom software (ERP/POS/stock) banwana hai'}],
+ anim:true,particles:true,particleCount:230,cubeSpeed:5,tilt:10,marquee:24};
+let cfg=JSON.parse(JSON.stringify(DEFAULTS));
+try{const saved=JSON.parse(localStorage.getItem('m4-admin-config-v1')||'null');
+ if(saved)cfg=Object.assign(cfg,saved);
+ else{const t=localStorage.getItem('m4-theme');if(t&&THEMES[t])cfg.theme=t;}}catch(e){}
+const $=id=>document.getElementById(id);
+const btn=$('adminBtn'),panel=$('adminPanel');
+function togglePanel(force){const open=force!=null?force:panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',open);}
+btn.addEventListener('click',e=>{e.stopPropagation();togglePanel();});
+$('adminClose').addEventListener('click',()=>togglePanel(false));
+document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)togglePanel(false);});
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();togglePanel();}
+ if(e.key==='Escape')togglePanel(false);});
+document.querySelectorAll('.adm-tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.adm-tab').forEach(x=>x.classList.toggle('active',x===t));
+ document.querySelectorAll('.adm-sec').forEach(sec=>sec.hidden=sec.dataset.sec!==t.dataset.tab);}));
+function save(){try{localStorage.setItem('m4-admin-config-v1',JSON.stringify(cfg));}catch(e){}}
+function hexRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function shade(hex,f){const[r,g,b]=hexRgb(hex).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))));
+ return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
+function applyTheme(){
+ const root=document.documentElement;
+ if(cfg.theme==='custom'&&/^#[0-9a-f]{6}$/i.test(cfg.customColor)){
+  const[r,g,b]=hexRgb(cfg.customColor);
+  root.dataset.theme='custom';
+  root.style.setProperty('--a1',cfg.customColor);
+  root.style.setProperty('--a2',shade(cfg.customColor,.45));
+  root.style.setProperty('--a3',shade(cfg.customColor,-.45));
+  root.style.setProperty('--argb',r+','+g+','+b);
+  window.__m4rgb=r+','+g+','+b;
+  window.__m4cols=[r+','+g+','+b,hexRgb(shade(cfg.customColor,.45)).join(','),hexRgb(shade(cfg.customColor,-.45)).join(',')];
+ }else{
+  if(!THEMES[cfg.theme])cfg.theme='gold';
+  root.dataset.theme=cfg.theme;
+  ['--a1','--a2','--a3','--argb'].forEach(v=>root.style.removeProperty(v));
+  window.__m4cols=THEMES[cfg.theme].cols;window.__m4rgb=THEMES[cfg.theme].rgb;
+ }
+ document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.themeSet===cfg.theme));
+ root.style.fontSize=cfg.fontScale+'%';
+ root.style.setProperty('--glow',cfg.glow/100);
+}
+function applyContent(){
+ $('heroBrand').textContent=cfg.brand;
+ $('footerBrand').textContent=cfg.brand;
+ document.querySelector('.logo b').textContent='>'+cfg.brand.replace(/^M4>?/i,'');
+ $('heroBadge').textContent=cfg.badge;
+ $('heroGrad').textContent=cfg.heroGrad;
+ $('heroLead').textContent=cfg.heroLead;
+ if(cfg.roles&&cfg.roles.length)window.__m4roles=cfg.roles.slice();
+ const wa=String(cfg.wa||'').replace(/\D/g,'')||'923322964709';
+ window.__m4wa=wa;
+ document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
+  if(!a.dataset.msg){try{a.dataset.msg=new URL(a.href).searchParams.get('text')||'';}catch(e){a.dataset.msg='';}}
+  a.href='https://wa.me/'+wa+(a.dataset.msg?'?text='+encodeURIComponent(a.dataset.msg):'');});
+ const pretty=wa.startsWith('92')&&wa.length===12?'0'+wa.slice(2,5)+'-'+wa.slice(5):wa;
+ $('contactWaBtn').textContent='💬 WhatsApp: '+pretty;
+ $('callBtn').href='tel:+'+wa;
+ $('callBtn').textContent='📞 Call: +'+wa;
+ $('emailBtn').href='mailto:'+cfg.email+'?subject='+encodeURIComponent('Project inquiry — '+cfg.brand);
+ $('emailBtn').textContent='✉️ '+cfg.email;
+}
+function serviceCards(){return Array.from(document.querySelectorAll('#servicesGrid .card'));}
+function applyServices(){
+ const grid=$('servicesGrid');let cards=serviceCards();
+ while(cards.length<cfg.services.length){
+  const clone=cards[0].cloneNode(true);grid.appendChild(clone);cards=serviceCards();}
+ cards.forEach((card,i)=>{
+  const svc=cfg.services[i];
+  if(!svc){card.style.display='none';return;}
+  card.style.display=svc.show?'':'none';
+  const h=card.querySelector('h3');if(h)h.textContent=svc.title;
+  const p=card.querySelector('p:not(.price)');if(p)p.textContent=svc.desc;
+  const price=card.querySelector('.price');
+  if(price)price.innerHTML=''; 
+  if(price){price.appendChild(document.createTextNode(svc.price+' '));
+   const sm=document.createElement('small');sm.textContent=svc.priceNote||'';price.appendChild(sm);}
+  const a=card.querySelector('a.btn-wa');
+  if(a){a.dataset.msg=svc.msg||('Assalamualaikum, mujhe '+svc.title+' chahiye');
+   a.href='https://wa.me/'+(window.__m4wa||cfg.wa)+'?text='+encodeURIComponent(a.dataset.msg);}
+ });
+}
+function applyAnim(){
+ window.__m4anim=cfg.anim;window.__m4particles=cfg.particles;
+ window.__m4tilt=cfg.tilt;
+ document.body.classList.toggle('no-anim',!cfg.anim);
+ document.documentElement.style.setProperty('--cube-dur',Math.max(4,28-2.4*cfg.cubeSpeed)+'s');
+ document.documentElement.style.setProperty('--marquee-dur',cfg.marquee+'s');
+ if(window.__m4particleCount!==cfg.particleCount){
+  window.__m4particleCount=cfg.particleCount;
+  dispatchEvent(new Event('m4-rebuild'));}
+}
+function applyAll(){applyTheme();applyContent();applyServices();applyAnim();save();}
+function buildServiceEditors(){
+ const box=$('svcEditors');box.innerHTML='';
+ cfg.services.forEach((svc,i)=>{
+  const d=document.createElement('div');d.className='adm-svc';
+  d.innerHTML='<h4>Service '+(i+1)+'</h4>'+
+   '<label class="adm-field"><span>Title</span><input type="text" data-k="title"></label>'+
+   '<label class="adm-field"><span>Price</span><input type="text" data-k="price"></label>'+
+   '<label class="adm-field"><span>Price Note</span><input type="text" data-k="priceNote"></label>'+
+   '<label class="adm-field"><span>Description</span><textarea data-k="desc"></textarea></label>'+
+   '<label class="adm-row">Show on site <input type="checkbox" data-k="show"></label>'+
+   (cfg.services.length>1?'<button class="adm-btn" data-del="1">🗑️ Ye Service Hataein</button>':'');
+  d.querySelectorAll('[data-k]').forEach(inp=>{
+   const k=inp.dataset.k;
+   if(inp.type==='checkbox')inp.checked=!!svc[k];else inp.value=svc[k]||'';
+   inp.addEventListener('input',()=>{svc[k]=inp.type==='checkbox'?inp.checked:inp.value;applyServices();save();});
+   inp.addEventListener('change',()=>{svc[k]=inp.type==='checkbox'?inp.checked:inp.value;applyServices();save();});
+  });
+  const del=d.querySelector('[data-del]');
+  if(del)del.addEventListener('click',()=>{cfg.services.splice(i,1);buildServiceEditors();applyServices();save();});
+  box.appendChild(d);
+ });
+}
+function syncInputs(){
+ $('customColor').value=cfg.customColor;
+ $('fontScale').value=cfg.fontScale;$('fontScaleVal').textContent=cfg.fontScale+'%';
+ $('glowRange').value=cfg.glow;$('glowVal').textContent=cfg.glow+'%';
+ $('cfgBrand').value=cfg.brand;$('cfgBadge').value=cfg.badge;
+ $('cfgHeroGrad').value=cfg.heroGrad;$('cfgHeroLead').value=cfg.heroLead;
+ $('cfgRoles').value=(cfg.roles||[]).join('\n');
+ $('cfgWa').value=cfg.wa;$('cfgEmail').value=cfg.email;
+ $('animToggle').checked=cfg.anim;$('particleToggle').checked=cfg.particles;
+ $('particleCount').value=cfg.particleCount;$('particleCountVal').textContent=cfg.particleCount;
+ $('cubeSpeed').value=cfg.cubeSpeed;$('cubeSpeedVal').textContent=cfg.cubeSpeed;
+ $('tiltRange').value=cfg.tilt;$('tiltVal').textContent=cfg.tilt;
+ $('marqueeRange').value=cfg.marquee;$('marqueeVal').textContent=cfg.marquee+'s';
+ buildServiceEditors();
+}
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{cfg.theme=b.dataset.themeSet;applyTheme();save();}));
+$('customColor').addEventListener('input',e=>{cfg.customColor=e.target.value;cfg.theme='custom';applyTheme();save();});
+$('fontScale').addEventListener('input',e=>{cfg.fontScale=+e.target.value;$('fontScaleVal').textContent=cfg.fontScale+'%';applyTheme();save();});
+$('glowRange').addEventListener('input',e=>{cfg.glow=+e.target.value;$('glowVal').textContent=cfg.glow+'%';applyTheme();save();});
+[['cfgBrand','brand'],['cfgBadge','badge'],['cfgHeroGrad','heroGrad'],['cfgHeroLead','heroLead'],['cfgWa','wa'],['cfgEmail','email']]
+ .forEach(([id,key])=>$(id).addEventListener('input',e=>{cfg[key]=e.target.value;applyContent();save();}));
+$('cfgRoles').addEventListener('input',e=>{
+ cfg.roles=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);applyContent();save();});
+$('svcAdd').addEventListener('click',()=>{
+ cfg.services.push({title:'Nayi Service',price:'Rs —',priceNote:'se shuru',desc:'Is service ki tafseel yahan likhein.',show:true,msg:'Assalamualaikum, mujhe nayi service chahiye'});
+ buildServiceEditors();applyServices();save();});
+$('animToggle').addEventListener('change',e=>{cfg.anim=e.target.checked;applyAnim();save();});
+$('particleToggle').addEventListener('change',e=>{cfg.particles=e.target.checked;applyAnim();save();});
+$('particleCount').addEventListener('input',e=>{cfg.particleCount=+e.target.value;$('particleCountVal').textContent=cfg.particleCount;applyAnim();save();});
+$('cubeSpeed').addEventListener('input',e=>{cfg.cubeSpeed=+e.target.value;$('cubeSpeedVal').textContent=cfg.cubeSpeed;applyAnim();save();});
+$('tiltRange').addEventListener('input',e=>{cfg.tilt=+e.target.value;$('tiltVal').textContent=cfg.tilt;applyAnim();save();});
+$('marqueeRange').addEventListener('input',e=>{cfg.marquee=+e.target.value;$('marqueeVal').textContent=cfg.marquee+'s';applyAnim();save();});
+$('cfgExport').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='m4-malik-admin-config.json';a.click();URL.revokeObjectURL(a.href);
+ $('cfgStatus').textContent='✅ Config export ho gaya.';});
+$('cfgImport').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const data=JSON.parse(txt);
+  cfg=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),data);
+  syncInputs();applyAll();$('cfgStatus').textContent='✅ Config import ho gaya.';
+ }catch(err){$('cfgStatus').textContent='❌ File theek nahi hai, JSON check karein.';}});});
+$('cfgReset').addEventListener('click',()=>{
+ cfg=JSON.parse(JSON.stringify(DEFAULTS));
+ try{localStorage.removeItem('m4-admin-config-v1');localStorage.removeItem('m4-theme');}catch(e){}
+ syncInputs();applyAll();$('cfgStatus').textContent='↺ Sab default par wapas aa gaya.';});
+syncInputs();applyAll();
+})();
+
+// Scroll progress + cursor glow + animated counters
+(function(){
+const bar=document.getElementById('progressBar'),glow=document.getElementById('cursorGlow');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const end=+e.target.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/36));
+  const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv);}e.target.textContent=cur;},34);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+})();
+
 </script>
 </body>
 </html>
