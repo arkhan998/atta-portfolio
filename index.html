@@ -263,6 +263,20 @@ details:hover{transform:perspective(900px) rotateX(2.5deg) translateY(-3px)}
 .adm-svc{border:1px solid rgba(var(--argb),.4);border-radius:16px;padding:12px;margin:12px 0;background:rgba(255,255,255,.03)}
 .adm-svc h4{margin:0 0 4px;color:var(--a2);font-size:.92rem}
 @media(max-width:520px){#adminPanel{left:3vw;bottom:76px;max-height:74vh}}
+
+/* ===== Scroll smoothness perf (mobile) ===== */
+#progressBar{width:100%;transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:768px){
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)}
+ .face,.chip3d,#adminPanel{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .card,.step,.stat,details,.form{box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+ .card:hover{box-shadow:0 18px 36px rgba(0,0,0,.6)}
+ .phone{box-shadow:0 24px 50px rgba(0,0,0,.65)}
+ .card,.step,.phone{will-change:auto}
+ #waFloat,#adminBtn,.chip3d,.trust span,.badge{animation:none}
+ .icon{animation:none}
+}
+body{overscroll-behavior-y:none}
 </style>
 </head>
 <body>
@@ -491,22 +505,27 @@ const cv=document.getElementById('bg3d'),ctx=cv.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,DPR,pts=[],edges=[],stars=[],mx=0,my=0,tx=0,ty=0,t=0;
 function build(){
-  DPR=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;
+  W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,W<768?1.25:1.6);
   cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  const N=window.__m4particleCount||(W<700?130:230);pts=[];edges=[];stars=[];
+  const N=Math.min(window.__m4particleCount||(W<700?130:230),W<768?150:420);pts=[];edges=[];stars=[];
   const GA=Math.PI*(3-Math.sqrt(5));
   for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=GA*i;
     pts.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,c:i%3});}
   for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
     const a=pts[i],b=pts[j],d=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;
     if(d<0.055)edges.push([i,j]);}
-  for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+.4,v:Math.random()*.25+.05});
+  for(let i=0;i<(W<768?45:90);i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+.4,v:Math.random()*.25+.05});
 }
 const cols=['212,175,55','245,214,123','184,134,11'];
-function frame(){
-  t+=0.005;mx+=(tx-mx)*.045;my+=(ty-my)*.045;
-  ctx.clearRect(0,0,W,H);if(window.__m4particles===false||window.__m4anim===false){if(!reduced&&!document.hidden)requestAnimationFrame(frame);return;}
+let lastF=0,scrolling=false,scrollT=0,rafOn=false;
+addEventListener('scroll',()=>{scrolling=true;clearTimeout(scrollT);scrollT=setTimeout(()=>scrolling=false,140);},{passive:true});
+function frame(ts){
+  if(!reduced&&!document.hidden&&!rafOn){rafOn=true;requestAnimationFrame(t2=>{rafOn=false;frame(t2);});}
+  if(scrolling)return;
+  if(ts&&ts-lastF<33)return;lastF=ts||0;
+  t+=0.01;mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+  ctx.clearRect(0,0,W,H);if(window.__m4particles===false||window.__m4anim===false)return;
   // drifting stars
   ctx.fillStyle='rgba(245,230,190,.8)';
   for(const st of stars){st.y-=st.v;if(st.y<-3){st.y=H+3;st.x=Math.random()*W}
@@ -520,17 +539,17 @@ function frame(){
     const sc=2.6/(2.6+z2);
     return{x:cx+x*R*sc,y:cy+y2*R*sc,z:z2,sc:sc,c:p.c};});
   ctx.lineWidth=1;
-  for(const[i,j]of edges){const a=pr[i],b=pr[j],depth=(a.z+b.z)/2;
-    ctx.strokeStyle='rgba('+(window.__m4rgb||'212,175,55')+','+(0.05+Math.max(0,-depth)*.20)+')';
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  ctx.strokeStyle='rgba('+(window.__m4rgb||'212,175,55')+',.14)';
+  ctx.beginPath();
+  for(const[i,j]of edges){const a=pr[i],b=pr[j];ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
+  ctx.stroke();
   for(const p of pr){const r=(1.1+p.sc*1.7)*(p.z<0?1.25:.75);
-    const cc=(window.__m4cols||cols)[p.c];ctx.fillStyle='rgba('+cc+','+(p.z<0?.95:.45)+')';
-    ctx.shadowColor='rgba('+cc+',.9)';ctx.shadowBlur=p.z<0?12:0;
+    const cc=(window.__m4cols||cols)[p.c];
+    if(p.z<0){ctx.fillStyle='rgba('+cc+',.18)';ctx.beginPath();ctx.arc(p.x,p.y,r*2.6,0,7);ctx.fill();}
+    ctx.fillStyle='rgba('+cc+','+(p.z<0?.95:.45)+')';
     ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();}
-  ctx.shadowBlur=0;
-  if(!reduced&&!document.hidden)requestAnimationFrame(frame);
 }
-addEventListener('resize',()=>{build();if(reduced)frame();});addEventListener('m4-rebuild',()=>{build();});
+let rzT=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-W)<2&&Math.abs(innerHeight-H)<140)return;clearTimeout(rzT);rzT=setTimeout(()=>{build();if(reduced)frame();},180);});addEventListener('m4-rebuild',()=>{build();});
 addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduced)requestAnimationFrame(frame);});
 build();frame();
@@ -741,7 +760,7 @@ syncInputs();applyAll();
 // Scroll progress + cursor glow + animated counters
 (function(){
 const bar=document.getElementById('progressBar'),glow=document.getElementById('cursorGlow');
-addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+let barTick=false;addEventListener('scroll',()=>{if(barTick)return;barTick=true;requestAnimationFrame(()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')';barTick=false;});},{passive:true});
 addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;cio.unobserve(e.target);
