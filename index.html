@@ -9,6 +9,14 @@
 <meta property="og:title" content="M4>MALIK — WhatsApp Automation, Websites & Custom Software">
 <meta property="og:description" content="Programming services that save time: WhatsApp automation, business websites, ERP/POS software.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://atta-portfolio-ten.vercel.app/">
+<meta property="og:image" content="https://atta-portfolio-ten.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M4>MALIK — WhatsApp Automation, Websites & Custom Software">
+<meta name="twitter:description" content="Programming services that save time: WhatsApp automation, business websites, ERP/POS software.">
+<meta name="twitter:image" content="https://atta-portfolio-ten.vercel.app/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='900' fill='%23d4af37' text-anchor='middle'%3EM4%3E%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#070b1a;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--text:#f5f7ff;--muted:#c3cbE6;--cyan:#22d3ee;--violet:#a855f7;--pink:#ec4899;--green:#25d366;--radius:22px}
@@ -277,6 +285,27 @@ details:hover{transform:perspective(900px) rotateX(2.5deg) translateY(-3px)}
  .icon{animation:none}
 }
 body{overscroll-behavior-y:none}
+
+/* ===== Admin in header + fixed WA + new functions (2026-12-17) ===== */
+#adminBtn{position:static;flex:none;margin-left:4px;padding:11px 16px;border-radius:999px;border:1px solid rgba(var(--argb),.8);background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent);font:inherit;font-weight:950;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:none;min-height:44px}
+#adminBtn:active{transform:scale(.97)}
+#adminPanel{left:auto;right:16px;top:78px;bottom:auto}
+#waFloat{animation:none!important;transform:none!important;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));box-shadow:0 14px 34px rgba(var(--argb),.45)}
+#toTop{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid rgba(var(--argb),.8);background:rgba(8,7,4,.92);color:var(--a2);font-size:1.25rem;font-weight:950;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+#toTop.show{opacity:1;visibility:visible}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:120;max-width:92vw;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent);font-weight:900;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;box-shadow:0 18px 44px rgba(0,0,0,.6);pointer-events:none}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.quick-actions button{font:inherit;cursor:pointer;color:var(--text)}
+.faq-cta{margin-top:20px}
+@media(max-width:860px){.nav{gap:10px}#adminBtn{padding:10px 13px;font-size:.92rem}.burger{margin-left:auto}}
+@media(max-width:520px){#adminPanel{left:3vw;right:3vw;top:72px;width:auto;max-height:78vh}.logo{font-size:1.12rem}.logo-box{width:36px;height:36px}}
+
+/* ===== Language toggle EN | Roman Urdu ===== */
+.lang-toggle{display:flex;flex:none;border:1px solid rgba(var(--argb),.8);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.45)}
+.lang-toggle button{appearance:none;border:0;background:transparent;color:var(--a2);font:inherit;font-weight:900;font-size:.86rem;padding:10px 13px;min-height:44px;cursor:pointer;white-space:nowrap}
+.lang-toggle button.active{background:linear-gradient(135deg,var(--a2),var(--a1));color:var(--on-accent)}
+@media(max-width:860px){.lang-toggle{margin-left:auto}.burger{order:5;margin-left:0}.lang-toggle button{padding:9px 10px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -289,6 +318,8 @@ body{overscroll-behavior-y:none}
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
 <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
+<div class="lang-toggle" role="group" aria-label="Language / Zaban"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langUr" aria-pressed="false">Roman Urdu</button></div>
+<button id="adminBtn" aria-haspopup="true" aria-expanded="false" title="Admin Panel — Theme, Content, Services (Ctrl+Shift+A)">⚙️ Admin</button>
 <a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20ki%20programming%20service%20ke%20bare%20mein%20maloomat%20chahiye" target="_blank" rel="noopener">WhatsApp par baat karein</a>
 </div></header>
 
@@ -389,6 +420,8 @@ body{overscroll-behavior-y:none}
 <details><summary>WhatsApp automation mein kya kya hota hai?</summary><p>Auto-reply, price list bhejna, order note karna aur customer ko sahi maloomat dena — aap ke business ke hisab se set kiya jata hai.</p></details>
 <details><summary>Website kitne din mein banti hai?</summary><p>Ye pages aur features par hai. WhatsApp par apni zaroorat batayein, main waqt aur price dono pehle saaf bata dunga.</p></details>
 <details><summary>Kya main pehle aap ka purana kaam dekh sakta hun?</summary><p>Ji haan — upar Work section mein asal projects hain, aur GitHub (@arkhan998) par code bhi dekha ja sakta hai.</p></details>
+<details><summary>Kaam ke baad support milegi?</summary><p>Ji haan — delivery ke baad bhi WhatsApp par madad milti hai. WhatsApp automation ke liye maintenance ~Rs 2,500/month hai, jis mein chhoti tabdeeliyan aur rehnumai shamil hai.</p></details>
+<p class="faq-cta"><a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mera%20ek%20sawal%20hai" target="_blank" rel="noopener">💬 Sawal WhatsApp par poochein</a></p>
 </section>
 
 <section class="sec reveal" id="contact">
@@ -399,6 +432,7 @@ body{overscroll-behavior-y:none}
 <p><a class="btn btn-wa" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20se%20project%20par%20baat%20karni%20hai" target="_blank" rel="noopener" id="contactWaBtn">💬 WhatsApp: 0332-2964709</a></p>
 <p><a class="btn btn-ghost" id="callBtn" href="tel:+923322964709">📞 Call: +92 332 2964709</a></p>
 <p><a class="btn btn-ghost" id="emailBtn" href="mailto:akk728492@gmail.com?subject=Project%20inquiry%20%E2%80%94%20M4%3EMALIK">✉️ akk728492@gmail.com</a></p>
+<div class="quick-actions"><button class="btn btn-ghost" id="copyWa" type="button">📋 Number copy karein</button><button class="btn btn-ghost" id="copyEmail" type="button">📋 Email copy karein</button><button class="btn btn-ghost" id="shareSite" type="button">🔗 Site share karein</button></div>
 </div>
 <form class="form" id="waForm">
 <label>Service chunein
@@ -411,7 +445,6 @@ body{overscroll-behavior-y:none}
 </main>
 
 
-<button id="adminBtn" aria-haspopup="true" aria-expanded="false" title="Admin Panel (Ctrl+Shift+A)">⚙️ Admin</button>
 <div id="adminPanel" hidden role="dialog" aria-label="Admin panel">
 <div class="adm-head"><h3>⚙️ Admin Panel</h3><button class="adm-close" id="adminClose" aria-label="Band karein">✕</button></div>
 <p class="adm-note">Har tabdeeli foran live apply hoti hai aur is browser mein save ho jati hai. Ye preview panel hai — live site par settings tabhi jayengi jab aap approve karein ge.</p>
@@ -471,6 +504,8 @@ body{overscroll-behavior-y:none}
 <p class="adm-note" id="cfgStatus"></p>
 </div>
 </div>
+<button id="toTop" type="button" aria-label="Upar jayein">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
 <a id="waFloat" href="https://wa.me/923322964709?text=Assalamualaikum%2C%20mujhe%20M4%3EMALIK%20se%20project%20par%20baat%20karni%20hai" target="_blank" rel="noopener" aria-label="WhatsApp par message karein">💬</a>
 
 <footer><div class="wrap">
@@ -496,7 +531,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // Contact form -> WhatsApp with the right service message
 document.getElementById('waForm').addEventListener('submit',e=>{e.preventDefault();
 const s=document.getElementById('fService').value,n=document.getElementById('fName').value.trim(),d=document.getElementById('fDetail').value.trim();
-let msg='Assalamualaikum, mujhe '+s+' chahiye.';if(n)msg+=' Mera naam '+n+' hai.';if(d)msg+=' Tafseel: '+d;
+let msg;if(window.__m4lang==='ur'){msg='Assalamualaikum, mujhe '+s+' chahiye.';if(n)msg+=' Mera naam '+n+' hai.';if(d)msg+=' Tafseel: '+d;}else{msg='Assalamualaikum, I need '+s+'.';if(n)msg+=' My name is '+n+'.';if(d)msg+=' Details: '+d;}
 window.open('https://wa.me/'+(window.__m4wa||'923322964709')+'?text='+encodeURIComponent(msg),'_blank');});
 
 // ===== Built-in 3D: rotating particle sphere + network (canvas, no library) =====
@@ -638,10 +673,10 @@ function applyContent(){
  $('heroBrand').textContent=cfg.brand;
  $('footerBrand').textContent=cfg.brand;
  document.querySelector('.logo b').textContent='>'+cfg.brand.replace(/^M4>?/i,'');
- $('heroBadge').textContent=cfg.badge;
- $('heroGrad').textContent=cfg.heroGrad;
- $('heroLead').textContent=cfg.heroLead;
- if(cfg.roles&&cfg.roles.length)window.__m4roles=cfg.roles.slice();
+ $('heroBadge').textContent=window.__m4trText?window.__m4trText(cfg.badge):cfg.badge;
+ $('heroGrad').textContent=window.__m4trText?window.__m4trText(cfg.heroGrad):cfg.heroGrad;
+ $('heroLead').textContent=window.__m4trText?window.__m4trText(cfg.heroLead):cfg.heroLead;
+ if(cfg.roles&&cfg.roles.length)window.__m4roles=window.__m4trRoles?window.__m4trRoles(cfg.roles.slice()):cfg.roles.slice();
  const wa=String(cfg.wa||'').replace(/\D/g,'')||'923322964709';
  window.__m4wa=wa;
  document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
@@ -663,14 +698,14 @@ function applyServices(){
   const svc=cfg.services[i];
   if(!svc){card.style.display='none';return;}
   card.style.display=svc.show?'':'none';
-  const h=card.querySelector('h3');if(h)h.textContent=svc.title;
-  const p=card.querySelector('p:not(.price)');if(p)p.textContent=svc.desc;
+  const h=card.querySelector('h3');if(h)h.textContent=window.__m4trText?window.__m4trText(svc.title):svc.title;
+  const p=card.querySelector('p:not(.price)');if(p)p.textContent=window.__m4trText?window.__m4trText(svc.desc):svc.desc;
   const price=card.querySelector('.price');
   if(price)price.innerHTML=''; 
   if(price){price.appendChild(document.createTextNode(svc.price+' '));
-   const sm=document.createElement('small');sm.textContent=svc.priceNote||'';price.appendChild(sm);}
+   const sm=document.createElement('small');sm.textContent=window.__m4trText?window.__m4trText(svc.priceNote||''):(svc.priceNote||'');price.appendChild(sm);}
   const a=card.querySelector('a.btn-wa');
-  if(a){a.dataset.msg=svc.msg||('Assalamualaikum, mujhe '+svc.title+' chahiye');
+  if(a){a.dataset.msg=window.__m4trMsg?window.__m4trMsg(svc.msg||('Assalamualaikum, mujhe '+svc.title+' chahiye')):(svc.msg||('Assalamualaikum, mujhe '+svc.title+' chahiye'));
    a.href='https://wa.me/'+(window.__m4wa||cfg.wa)+'?text='+encodeURIComponent(a.dataset.msg);}
  });
 }
@@ -695,7 +730,7 @@ function buildServiceEditors(){
    '<label class="adm-field"><span>Price Note</span><input type="text" data-k="priceNote"></label>'+
    '<label class="adm-field"><span>Description</span><textarea data-k="desc"></textarea></label>'+
    '<label class="adm-row">Show on site <input type="checkbox" data-k="show"></label>'+
-   (cfg.services.length>1?'<button class="adm-btn" data-del="1">🗑️ Ye Service Hataein</button>':'');
+   (cfg.services.length>1?'<button class="adm-btn" data-del="1">'+(window.__m4lang==='ur'?'🗑️ Ye Service Hataein':'🗑️ Remove This Service')+'</button>':'');
   d.querySelectorAll('[data-k]').forEach(inp=>{
    const k=inp.dataset.k;
    if(inp.type==='checkbox')inp.checked=!!svc[k];else inp.value=svc[k]||'';
@@ -731,7 +766,7 @@ $('glowRange').addEventListener('input',e=>{cfg.glow=+e.target.value;$('glowVal'
 $('cfgRoles').addEventListener('input',e=>{
  cfg.roles=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);applyContent();save();});
 $('svcAdd').addEventListener('click',()=>{
- cfg.services.push({title:'Nayi Service',price:'Rs —',priceNote:'se shuru',desc:'Is service ki tafseel yahan likhein.',show:true,msg:'Assalamualaikum, mujhe nayi service chahiye'});
+ cfg.services.push(window.__m4lang==='ur'?{title:'Nayi Service',price:'Rs —',priceNote:'se shuru',desc:'Is service ki tafseel yahan likhein.',show:true,msg:'Assalamualaikum, mujhe nayi service chahiye'}:{title:'New Service',price:'Rs —',priceNote:'starting price',desc:'Write this service description here.',show:true,msg:'Assalamualaikum, I need a new service'});
  buildServiceEditors();applyServices();save();});
 $('animToggle').addEventListener('change',e=>{cfg.anim=e.target.checked;applyAnim();save();});
 $('particleToggle').addEventListener('change',e=>{cfg.particles=e.target.checked;applyAnim();save();});
@@ -743,17 +778,17 @@ $('cfgExport').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='m4-malik-admin-config.json';a.click();URL.revokeObjectURL(a.href);
- $('cfgStatus').textContent='✅ Config export ho gaya.';});
+ $('cfgStatus').textContent=window.__m4lang==='ur'?'✅ Config export ho gaya.':'✅ Config exported.';});
 $('cfgImport').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
  f.text().then(txt=>{try{const data=JSON.parse(txt);
   cfg=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),data);
-  syncInputs();applyAll();$('cfgStatus').textContent='✅ Config import ho gaya.';
- }catch(err){$('cfgStatus').textContent='❌ File theek nahi hai, JSON check karein.';}});});
+  syncInputs();applyAll();$('cfgStatus').textContent=window.__m4lang==='ur'?'✅ Config import ho gaya.':'✅ Config imported.';
+ }catch(err){$('cfgStatus').textContent=window.__m4lang==='ur'?'❌ File theek nahi hai, JSON check karein.':'❌ Invalid file, please check the JSON.';}});});
 $('cfgReset').addEventListener('click',()=>{
  cfg=JSON.parse(JSON.stringify(DEFAULTS));
  try{localStorage.removeItem('m4-admin-config-v1');localStorage.removeItem('m4-theme');}catch(e){}
- syncInputs();applyAll();$('cfgStatus').textContent='↺ Sab default par wapas aa gaya.';});
+ syncInputs();applyAll();$('cfgStatus').textContent=window.__m4lang==='ur'?'↺ Sab default par wapas aa gaya.':'↺ Reset to defaults.';});
 syncInputs();applyAll();
 })();
 
@@ -770,6 +805,84 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 })();
 
+
+// ===== New functions: toast, copy, share, back-to-top =====
+(function(){
+const toast=document.getElementById('toast');let toastT=0;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),2400);}
+window.__m4toast=showToast;
+async function copyText(text,msg){
+ try{await navigator.clipboard.writeText(text);showToast(msg);}
+ catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');showToast(msg);}catch(_){showToast(text);}ta.remove();}}
+document.getElementById('copyWa').addEventListener('click',()=>copyText('+'+(window.__m4wa||'923322964709'),window.__m4lang==='ur'?'✓ WhatsApp number copy ho gaya':'✓ WhatsApp number copied'));
+document.getElementById('copyEmail').addEventListener('click',()=>{
+ const href=document.getElementById('emailBtn').href;const email=href.replace('mailto:','').split('?')[0];
+ copyText(decodeURIComponent(email),window.__m4lang==='ur'?'✓ Email copy ho gaya':'✓ Email copied');});
+document.getElementById('shareSite').addEventListener('click',async()=>{
+ const data={title:document.title,text:'M4>MALIK — WhatsApp Automation, Websites & Custom Software',url:location.href};
+ if(navigator.share){try{await navigator.share(data);}catch(e){}}
+ else copyText(location.href,window.__m4lang==='ur'?'✓ Site ka link copy ho gaya':'✓ Site link copied');});
+const toTop=document.getElementById('toTop');let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;toTop.classList.toggle('show',scrollY>600);});},{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+})();
+</script>
+
+<script>
+// ===== Language: English (default) | Roman Urdu =====
+(function(){
+const UR_EN={"Work": "Work", "Process": "Process", "Contact": "Contact", "WhatsApp par baat karein": "Chat on WhatsApp", "Main businesses ke liye aise systems banata hun jo waqt bachayein: WhatsApp par auto-reply aur order system, tez business website, aur ERP / POS / stock software — jo aap ke kaam ke hisab se bana ho, ready-made template nahi.": "I build systems for businesses that save time: WhatsApp auto-reply and order systems, fast business websites, and ERP / POS / stock software — built around how you work, not a ready-made template.", "Project shuru karein": "Start Your Project", "Mera kaam dekhein ↓": "See My Work ↓", "Kaam pehle samjhaya jata hai": "Everything explained upfront", "Asal Projects": "Real Projects", "Advance, Baaki Delivery Par": "Advance, Rest on Delivery", "💬 WhatsApp Automation — live misaal": "💬 WhatsApp Automation — live example", "Assalamualaikum, price kya hai?": "Assalamualaikum, what is the price?", "Walaikum Assalam! Price list ye hai 👇": "Walaikum Assalam! Here is the price list 👇", "• WhatsApp Automation — Rs 15,000 se": "• WhatsApp Automation — from Rs 15,000", "• Business Website — Rs 20,000 se": "• Business Website — from Rs 20,000", "✓ Auto-reply — foran, 24/7": "✓ Auto-reply — instant, 24/7", "Order karna hai": "I want to place an order", "Bilkul! Apna naam aur sheher bhej dein, order note ho jayega.": "Sure! Send your name and city, and your order will be noted.", "✓ Order system — khud record": "✓ Order system — recorded automatically", "Teen services, ek maqsad —": "Three services, one goal —", "aap ka waqt bache": "save your time", "Har service ka button seedha WhatsApp par usi service ka message kholta hai. Koi form bharne ki majboori nahi.": "Each service button opens WhatsApp with that service's message ready. No forms you are forced to fill.", "Customer ko foran jawab, price list, order note — aap so rahe hon tab bhi.": "Instant replies, price lists and order notes for customers — even while you sleep.", "Auto-reply aur welcome message": "Auto-reply and welcome message", "se shuru · maintenance ~Rs 2,500/month": "starting price · maintenance ~Rs 2,500/month", "Automation ke liye message karein": "Message for Automation", "Tez, mobile-first website jo customer ko seedha aap ke WhatsApp tak laye.": "A fast, mobile-first website that brings customers straight to your WhatsApp.", "Services, pricing aur gallery pages": "Services, pricing and gallery pages", "Har button par sahi WhatsApp message": "The right WhatsApp message on every button", "se shuru": "starting price", "Website ke liye message karein": "Message for a Website", "Stock, khata aur sale ka hisab ek jagah — register aur Excel ki uljhan khatam.": "Stock, customer accounts and sales in one place — no more register and Excel confusion.", "Stock in / out aur low-stock alert": "Stock in / out and low-stock alerts", "Customer khata aur reports": "Customer accounts and reports", "Aap ke business ke hisab se screens": "Screens built around your business", "kaam dekh kar diya jata hai": "quoted after seeing the work", "Software ke liye message karein": "Message for Software", "Jo kaha,": "What I promised,", "wo bana kar dikhaya": "I built and showed", "Ye mere asal projects hain — daway nahi, chalta hua kaam.": "These are my real projects — not claims, working systems.", "Apna banaya hua WhatsApp bot: AI jawab, downloader, group aur business commands ke sath.": "My own WhatsApp bot with AI replies, downloaders, group and business commands.", "Printing-supplies business ke liye stock in/out, QR codes aur low/out alerts wala system.": "A stock in/out system with QR codes and low/out alerts for a printing-supplies business.", "Pizza shops ke liye point-of-sale software — order, bill aur sale ka hisab asaan.": "Point-of-sale software for pizza shops — orders, billing and sales made easy.", "Digital products ki online store: cart, checkout, order tracking aur admin panel.": "An online store for digital products: cart, checkout, order tracking and an admin panel.", "GitHub par mera kaam dekhein — @arkhan998 ↗": "See my work on GitHub — @arkhan998 ↗", "Kaam ka tareeqa,": "How I work,", "saaf aur seedha": "clear and simple", "Baat-cheet": "Discussion", "WhatsApp par aap apni zaroorat batayein. Main saaf bataunga kya ban sakta hai aur kitne mein.": "Tell me what you need on WhatsApp. I will clearly tell you what can be built and for how much.", "JazzCash / Easypaisa se aadhi raqam, phir kaam shuru. Baaki delivery par.": "Half the amount via JazzCash / Easypaisa, then work begins. The rest on delivery.", "Banana aur dikhana": "Build and show", "Kaam bante hue aap ko dikhaya jata hai, taake aakhir mein koi surprise na ho.": "You see the work as it is built, so there are no surprises at the end.", "Final delivery ke baad bhi WhatsApp par madad milti hai.": "You get help on WhatsApp even after final delivery.", "Aam sawal": "Common Questions", "Payment kaise hoti hai?": "How does payment work?", "50% advance JazzCash / Easypaisa se, baaki 50% kaam mukammal hone par. Koi hidden charge nahi — jo pehle tay hoga, wahi hoga.": "50% advance via JazzCash / Easypaisa, the remaining 50% when the work is complete. No hidden charges — what we agree upfront is what you pay.", "WhatsApp automation mein kya kya hota hai?": "What does WhatsApp automation include?", "Auto-reply, price list bhejna, order note karna aur customer ko sahi maloomat dena — aap ke business ke hisab se set kiya jata hai.": "Auto-replies, sending price lists, noting orders and giving customers the right information — set up around your business.", "Website kitne din mein banti hai?": "How many days does a website take?", "Ye pages aur features par hai. WhatsApp par apni zaroorat batayein, main waqt aur price dono pehle saaf bata dunga.": "It depends on the pages and features. Tell me your needs on WhatsApp and I will clearly confirm both time and price upfront.", "Kya main pehle aap ka purana kaam dekh sakta hun?": "Can I see your previous work first?", "Ji haan — upar Work section mein asal projects hain, aur GitHub (@arkhan998) par code bhi dekha ja sakta hai.": "Yes — the Work section above has real projects, and you can also see the code on GitHub (@arkhan998).", "Kaam ke baad support milegi?": "Will I get support after the work?", "Ji haan — delivery ke baad bhi WhatsApp par madad milti hai. WhatsApp automation ke liye maintenance ~Rs 2,500/month hai, jis mein chhoti tabdeeliyan aur rehnumai shamil hai.": "Yes — you get help on WhatsApp even after delivery. WhatsApp automation maintenance is ~Rs 2,500/month, including small changes and guidance.", "💬 Sawal WhatsApp par poochein": "💬 Ask on WhatsApp", "Apna project": "Start your project", "aaj shuru karein": "today", "Sab se tez raasta WhatsApp hai. Ya ye chhota form bharein — ye aap ke liye tayyar message bana kar WhatsApp khol dega, kuch yahan save nahi hota.": "WhatsApp is the fastest way. Or fill this short form — it prepares your message and opens WhatsApp; nothing is saved here.", "📋 Number copy karein": "📋 Copy Number", "📋 Email copy karein": "📋 Copy Email", "🔗 Site share karein": "🔗 Share Site", "Service chunein": "Choose a Service", "Kuch aur": "Something Else", "Aap ka naam": "Your Name", "Naam likhein": "Enter your name", "Project ki tafseel": "Project Details", "Apne business aur zaroorat ke bare mein likhein": "Tell me about your business and what you need", "WhatsApp par bhejein →": "Send on WhatsApp →", "Band karein": "Close", "Har tabdeeli foran live apply hoti hai aur is browser mein save ho jati hai. Ye preview panel hai — live site par settings tabhi jayengi jab aap approve karein ge.": "Every change applies instantly and is saved in this browser. Settings reach the live site for everyone only after you approve a push.", "Apna Colour": "Custom Colour", "Hero Heading (gradient hissa)": "Hero Heading (gradient part)", "Typing Lines (har line alag)": "Typing Lines (one per line)", "WhatsApp Number (country code ke sath)": "WhatsApp Number (with country code)", "➕ Nayi Service Add Karein": "➕ Add New Service", "Settings khud-ba-khud is browser mein save hoti hain. Export se file download hogi, Import se wahi file wapas lag jayegi.": "Settings save automatically in this browser. Export downloads a file; Import applies that file again.", "↺ Sab Default Par Wapas": "↺ Reset to Defaults", "Upar jayein": "Back to top", "WhatsApp par message karein": "Message on WhatsApp", "Upar jayein ↑": "Back to top ↑", "Nayi Service": "New Service", "Is service ki tafseel yahan likhein.": "Write this service description here."};
+const MSG_UR_EN={"Assalamualaikum, mujhe M4>MALIK ki programming service ke bare mein maloomat chahiye": "Assalamualaikum, I would like information about M4>MALIK programming services", "Assalamualaikum, mujhe apne business ke liye programming service chahiye": "Assalamualaikum, I need a programming service for my business", "Assalamualaikum, mujhe WhatsApp Business Automation chahiye": "Assalamualaikum, I need WhatsApp Business Automation", "Assalamualaikum, mujhe business website banwani hai": "Assalamualaikum, I want a business website built", "Assalamualaikum, mujhe custom software (ERP/POS/stock) banwana hai": "Assalamualaikum, I want custom software (ERP/POS/stock) built", "Assalamualaikum, mera ek sawal hai": "Assalamualaikum, I have a question", "Assalamualaikum, mujhe M4>MALIK se project par baat karni hai": "Assalamualaikum, I want to discuss a project with M4>MALIK", "Assalamualaikum, mujhe nayi service chahiye": "Assalamualaikum, I need a new service"};
+const EN_UR={};Object.keys(UR_EN).forEach(k=>{EN_UR[UR_EN[k]]=k;});
+Object.assign(EN_UR,{"Work": "Kaam", "Process": "Tareeqa", "Contact": "Rabta"});
+const MSG_EN_UR={};Object.keys(MSG_UR_EN).forEach(k=>{MSG_EN_UR[MSG_UR_EN[k]]=k;});
+const ROLES_EN=['WhatsApp Business Automation','Business Websites & Web Apps','ERP / POS / Stock Software','n8n Automation Systems'];
+const ROLES_UR=['WhatsApp Business Automation','Business Websites aur Web Apps','ERP / POS / Stock Software','n8n Automation Systems'];
+let lang='en';
+try{const saved=localStorage.getItem('m4-lang');if(saved==='ur'||saved==='en')lang=saved;}catch(e){}
+window.__m4lang=lang;
+function mapFor(l){return l==='en'?UR_EN:EN_UR;}
+window.__m4trText=function(t){if(typeof t!=='string')return t;const m=mapFor(window.__m4lang);return m[t]||t;};
+window.__m4trMsg=function(t){const m=window.__m4lang==='en'?MSG_UR_EN:MSG_EN_UR;return m[t]||t;};
+window.__m4trRoles=function(r){
+ const eq=a=>r.length===a.length&&r.every((x,i)=>x===a[i]);
+ if(window.__m4lang==='ur'&&eq(ROLES_EN))return ROLES_UR.slice();
+ if(window.__m4lang==='en'&&eq(ROLES_UR))return ROLES_EN.slice();
+ return r;};
+function applyLang(l){
+ lang=l;window.__m4lang=l;
+ try{localStorage.setItem('m4-lang',l);}catch(e){}
+ document.documentElement.lang=l==='ur'?'ur':'en';
+ const m=mapFor(l);
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];let n;
+ while(n=walker.nextNode()){
+  const tag=n.parentElement?n.parentElement.tagName:'';
+  if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')continue;
+  if(n.parentElement&&n.parentElement.id==='typed')continue;
+  nodes.push(n);}
+ nodes.forEach(node=>{
+  const raw=node.nodeValue,core=raw.trim();
+  if(core&&m[core])node.nodeValue=raw.replace(core,m[core]);});
+ document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
+  ['placeholder','aria-label','title'].forEach(attr=>{
+   const v=el.getAttribute(attr);if(v&&m[v])el.setAttribute(attr,m[v]);});});
+ const mm=l==='en'?MSG_UR_EN:MSG_EN_UR;
+ document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{
+  if(a.dataset.msg&&mm[a.dataset.msg])a.dataset.msg=mm[a.dataset.msg];
+  if(a.dataset.msg)a.href='https://wa.me/'+(window.__m4wa||'923322964709')+'?text='+encodeURIComponent(a.dataset.msg);});
+ if(window.__m4roles)window.__m4roles=window.__m4trRoles(window.__m4roles.slice());
+ const typed=document.getElementById('typed');
+ if(typed&&window.__m4roles&&window.__m4roles.length&&ROLES_EN.concat(ROLES_UR).includes(typed.textContent))typed.textContent=window.__m4roles[0];
+ const en=document.getElementById('langEn'),ur=document.getElementById('langUr');
+ if(en){en.classList.toggle('active',l==='en');en.setAttribute('aria-pressed',l==='en');}
+ if(ur){ur.classList.toggle('active',l==='ur');ur.setAttribute('aria-pressed',l==='ur');}
+}
+document.getElementById('langEn').addEventListener('click',()=>applyLang('en'));
+document.getElementById('langUr').addEventListener('click',()=>applyLang('ur'));
+applyLang(lang);
+})();
 </script>
 </body>
 </html>
